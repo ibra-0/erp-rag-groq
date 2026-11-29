@@ -1,0 +1,13 @@
+*
+!Dockerfile
+!requirements*.txt
+!pytest.ini
+!erp_rag/
+!erp_rag/**
+!knowledge_base/
+!knowledge_base/**
+!tests/
+!tests/**
+**/__pycache__/
+**/*.pyc
+**/.DS_Store

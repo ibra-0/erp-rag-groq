@@ -1,0 +1,76 @@
+name: erp-rag
+
+x-app: &app
+  image: erp-rag-runtime:local
+  build:
+    context: .
+    target: runtime
+  environment:
+    GROQ_API_KEY: ${GROQ_API_KEY:-}
+    GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
+    RAG_TOP_K: ${RAG_TOP_K:-3}
+    RAG_MIN_SCORE: ${RAG_MIN_SCORE:-0.18}
+    RAG_MAX_COMPLETION_TOKENS: ${RAG_MAX_COMPLETION_TOKENS:-1200}
+    RAG_TIMEOUT_SECONDS: ${RAG_TIMEOUT_SECONDS:-30}
+    # Separate local teaching DB; no dependency on the host DATABASE_URL.
+    DATABASE_URL: postgresql://rag:rag_local_demo@db:5432/erp_rag_lab
+    HF_HUB_DISABLE_TELEMETRY: "1"
+    HF_HUB_DISABLE_XET: "1"
+  volumes:
+    - models:/app/.cache/models
+    - ./knowledge_base:/app/knowledge_base:ro
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: pgvector/pgvector:pg16@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f
+    environment:
+      POSTGRES_DB: erp_rag_lab
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag_local_demo
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag -d erp_rag_lab"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+  app:
+    <<: *app
+    ports:
+      - "127.0.0.1:${APP_PORT:-8001}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+    restart: unless-stopped
+
+  ingest:
+    <<: *app
+    profiles: [tools]
+    # Initial run may download E5; subsequent runs reuse the model volume.
+    command: ["python", "-m", "erp_rag.ingest"]
+    environment:
+      DATABASE_URL: postgresql://rag:rag_local_demo@db:5432/erp_rag_lab
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_HUB_DISABLE_XET: "1"
+
+  tests:
+    profiles: [tools]
+    build:
+      context: .
+      target: test
+    environment:
+      GROQ_API_KEY: ""
+    network_mode: none
+
+volumes:
+  postgres_data:
+  models:

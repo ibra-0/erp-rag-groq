@@ -1,0 +1,196 @@
+{
+  "chunks": 22,
+  "dimensions": 384,
+  "snapshot_id": "4c35c46c83c701cf5dd01c81eead9391c900d3b604123b3ce50c076097e55527",
+  "profile": {
+    "model": "intfloat/multilingual-e5-small",
+    "chunker": "paragraph-max900-v1",
+    "encoding": "e5-v1:mean-pooling:l2:float32",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "dimensions": 384,
+    "query_prefix": "query: ",
+    "document_prefix": "passage: "
+  },
+  "repeated_ingestion_inserted": 0,
+  "update_switch_and_rollback_verified": true,
+  "restoring_old_snapshot_verified": true,
+  "queries": [
+    {
+      "question": "Как провести инвентаризацию склада?",
+      "matched": true,
+      "max_score_difference": 1.6671519842414995e-07,
+      "top_3": [
+        {
+          "source": "inventory.txt",
+          "line": 3,
+          "score": 0.9332937002182007
+        },
+        {
+          "source": "inventory.txt",
+          "line": 5,
+          "score": 0.8985085012306634
+        },
+        {
+          "source": "access.txt",
+          "line": 5,
+          "score": 0.8412829637527466
+        }
+      ]
+    },
+    {
+      "question": "Что делать, если после пересчёта товара оказалось меньше?",
+      "matched": true,
+      "max_score_difference": 2.1934878935425672e-07,
+      "top_3": [
+        {
+          "source": "inventory.txt",
+          "line": 9,
+          "score": 0.8590277945415866
+        },
+        {
+          "source": "purchasing.txt",
+          "line": 7,
+          "score": 0.8400310087240945
+        },
+        {
+          "source": "sales.txt",
+          "line": 7,
+          "score": 0.8354992368519895
+        }
+      ]
+    },
+    {
+      "question": "Кто согласовывает скидку свыше 5 процентов?",
+      "matched": true,
+      "max_score_difference": 1.1920928955078125e-07,
+      "top_3": [
+        {
+          "source": "sales.txt",
+          "line": 5,
+          "score": 0.8845643469950961
+        },
+        {
+          "source": "purchasing.txt",
+          "line": 5,
+          "score": 0.8161435127258301
+        },
+        {
+          "source": "finance.txt",
+          "line": 7,
+          "score": 0.7812827825546265
+        }
+      ]
+    },
+    {
+      "question": "Когда создаётся резервная копия?",
+      "matched": true,
+      "max_score_difference": 1.385992574043371e-07,
+      "top_3": [
+        {
+          "source": "training.txt",
+          "line": 1,
+          "score": 0.883539895694871
+        },
+        {
+          "source": "inventory.txt",
+          "line": 9,
+          "score": 0.79456009848595
+        },
+        {
+          "source": "inventory.txt",
+          "line": 7,
+          "score": 0.7914558884935349
+        }
+      ]
+    },
+    {
+      "question": "Кто отвечает за бэкапы?",
+      "matched": true,
+      "max_score_difference": 1.9147653484985483e-07,
+      "top_3": [
+        {
+          "source": "access.txt",
+          "line": 3,
+          "score": 0.7956054928537923
+        },
+        {
+          "source": "access.txt",
+          "line": 5,
+          "score": 0.7946111559867859
+        },
+        {
+          "source": "access.txt",
+          "line": 1,
+          "score": 0.7875568397309294
+        }
+      ]
+    },
+    {
+      "question": "Можно изменить документ за прошлый закрытый месяц?",
+      "matched": true,
+      "max_score_difference": 9.484294838379981e-08,
+      "top_3": [
+        {
+          "source": "finance.txt",
+          "line": 5,
+          "score": 0.8841582204150628
+        },
+        {
+          "source": "finance.txt",
+          "line": 3,
+          "score": 0.849416400474799
+        },
+        {
+          "source": "access.txt",
+          "line": 7,
+          "score": 0.8175987248897176
+        }
+      ]
+    },
+    {
+      "question": "В каком облачном регионе хранятся резервные копии?",
+      "matched": true,
+      "max_score_difference": 1.0123284577279179e-07,
+      "top_3": [
+        {
+          "source": "training.txt",
+          "line": 1,
+          "score": 0.8492027104851413
+        },
+        {
+          "source": "inventory.txt",
+          "line": 7,
+          "score": 0.7932789325714111
+        },
+        {
+          "source": "inventory.txt",
+          "line": 9,
+          "score": 0.7853246927261353
+        }
+      ]
+    },
+    {
+      "question": "Какова температура на Марсе?",
+      "matched": true,
+      "max_score_difference": 1.6135448155374377e-07,
+      "top_3": [
+        {
+          "source": "sales.txt",
+          "line": 5,
+          "score": 0.7083206946658687
+        },
+        {
+          "source": "sales.txt",
+          "line": 1,
+          "score": 0.7070790107799179
+        },
+        {
+          "source": "access.txt",
+          "line": 1,
+          "score": 0.7035200176525118
+        }
+      ]
+    }
+  ],
+  "groq_called": false
+}

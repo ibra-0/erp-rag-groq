@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b36">
+  <meta name="description" content="Учебный ERP-помощник: вопросы по документам и проверяемые источники.">
+  <title>ERP Assistant — вопросы по базе знаний</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/chat.css">
+  <script src="/static/chat.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" aria-label="Настройки помощника">
+    <a class="brand" href="/" aria-label="ERP Assistant, главная">
+      <span class="brand-icon" aria-hidden="true">ERP</span>
+      <span>ERP Assistant<small>Учебная база знаний</small></span>
+    </a>
+    <details id="settings" class="settings" open>
+      <summary>Параметры запроса</summary>
+      <div class="settings-content">
+        <fieldset class="mode-group">
+          <legend>Режим</legend>
+          <div class="mode-options">
+            <label><input type="radio" name="mode" value="generation" checked><span>Ответ Groq</span></label>
+            <label><input type="radio" name="mode" value="retrieval"><span>Только поиск</span></label>
+          </div>
+          <p id="mode-help" class="helper">Ответ на основе документов через облачный API.</p>
+        </fieldset>
+        <label class="field-label" for="retriever">Способ поиска</label>
+        <select id="retriever">
+          <option value="tfidf">TF-IDF</option>
+          <option value="semantic">E5 · в памяти</option>
+          <option value="pgvector">E5 · PostgreSQL</option>
+          <option value="hybrid">Гибридный · RRF</option>
+        </select>
+        <p class="helper" id="retriever-help">Поиск по словам и символьным совпадениям. Наш базовый вариант.</p>
+        <div class="field-row">
+          <div><label class="field-label" for="top-k">Top-k</label><input id="top-k" type="number" value="3" min="1" max="10" step="1" inputmode="numeric"></div>
+          <div><label class="field-label" for="min-score">Порог</label><input id="min-score" type="number" min="0" max="1" step="any" placeholder="Из .env" inputmode="decimal"></div>
+        </div>
+        <p class="helper" id="threshold-help">Оставьте пустым, чтобы использовать настройку TF-IDF.</p>
+        <div class="experiment-note" id="experiment-note" hidden>Порог для этого поиска ещё не откалиброван. Перед генерацией задайте его явно или выберите «Только поиск».</div>
+      </div>
+    </details>
+    <div class="sidebar-footer">
+      <div class="connection" id="connection" role="status"><span class="status-dot"></span><span id="connection-text">Проверяем API…</span></div>
+      <p>Интерфейс локальный.<br>Генерация ответов — через Groq.</p>
+      <a href="/docs" target="_blank" rel="noopener noreferrer">Документация API</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><span class="workspace-label">Рабочее пространство</span><strong>Помощник по ERP</strong></div>
+      <button class="quiet-button" id="clear-chat" type="button" disabled>Очистить чат</button>
+    </header>
+    <div class="conversation" id="conversation" aria-label="История вопросов и ответов">
+      <section class="welcome" id="welcome">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ДОКУМЕНТЫ В ОСНОВЕ ОТВЕТА</div>
+        <h1>Разберёмся в ERP.<br><span>С опорой на источники.</span></h1>
+        <p class="intro">Задайте вопрос о складе, закупках, продажах или финансах. Помощник найдёт инструкции и покажет, откуда взят ответ.</p>
+        <div class="suggestions" aria-label="Примеры вопросов">
+          <button type="button" class="suggestion" data-question="Какие шаги выполнить для инвентаризации склада?"><span class="suggestion-category">Склад</span><strong>Как провести <br>инвентаризацию?</strong><span class="suggestion-detail">Документы и порядок действий</span></button>
+          <button type="button" class="suggestion" data-question="Кто согласовывает скидку свыше 5 процентов?"><span class="suggestion-category">Продажи</span><strong>Кто согласовывает <br>скидку покупателю?</strong><span class="suggestion-detail">Правила и полномочия</span></button>
+          <button type="button" class="suggestion" data-question="Когда создаётся резервная копия?"><span class="suggestion-category">Администрирование</span><strong>Когда создаётся <br>резервная копия?</strong><span class="suggestion-detail">Учебный регламент</span></button>
+        </div>
+        <p class="welcome-note">ERP «Альфа» — вымышленная организация. Данные используются для обучения.</p>
+      </section>
+      <div id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+    </div>
+
+    <div class="composer-area">
+      <form id="question-form" novalidate>
+        <div class="composer">
+          <label class="sr-only" for="question">Ваш вопрос по ERP</label>
+          <textarea id="question" rows="2" maxlength="2000" placeholder="Спросите о процессе или документе…"></textarea>
+          <div class="composer-bottom"><span id="counter">0 / 2000</span><button id="send" class="send-button" type="submit">Отправить</button></div>
+        </div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <div class="composer-footer"><span>Enter — отправить · Shift + Enter — новая строка</span><span>Каждый вопрос обрабатывается отдельно</span></div>
+      </form>
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,5 @@
+-r requirements.txt
+# Teaching stack compatible with the existing Python 3.9 environment.
+fastapi==0.116.1
+starlette==0.47.3
+uvicorn==0.35.0

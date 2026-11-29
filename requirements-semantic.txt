@@ -1,0 +1,7 @@
+-r requirements.txt
+# Compatible teaching stack for the existing Python 3.9 environment.
+sentence-transformers==3.4.1
+torch==2.6.0
+transformers==4.49.0
+huggingface-hub==0.34.4
+tokenizers==0.21.4

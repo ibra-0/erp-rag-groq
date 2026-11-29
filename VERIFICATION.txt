@@ -1,0 +1,103 @@
+Build date: 2026-11-22
+Environment: macOS arm64, Python 3.9.6, isolated venv
+
+python -m pip install -r requirements-dev.txt
+  SUCCESS
+python -m pip check
+  No broken requirements found.
+python -m pytest
+  52 passed in 0.84s
+
+CLI smoke checks (all exit code 0):
+  Inventory question, --offline: inventory.txt line 3, score 0.432
+  Discount approval question, --offline: sales.txt line 5, score 0.224
+  Mars temperature question, --offline: insufficient-context refusal
+
+API coverage uses OpenAI SDK with httpx.MockTransport; real HTTP and socket
+connections are forbidden by the test fixture. No real Groq API key was used
+or included. Live account access, generation quality, and free quota were not
+tested. See README for model IDs and official Groq references checked on the
+build date.
+
+Direct dependency versions:
+  openai==1.109.1
+  httpx==0.28.1
+  scikit-learn==1.6.1
+  python-dotenv==1.1.1
+  pytest==8.3.5 (development)
+
+Key resolved numerical dependencies on this test platform:
+  numpy==2.0.2
+  scipy==1.13.1
+
+The ZIP includes source, tests, example configuration, ERP data and docs.
+It excludes virtual environments, caches, bytecode and real .env files.
+
+Follow-up fix: distinguish no-context, model-refusal and invalid-output.
+Verified structured source IDs now render missing inline citation markers.
+Regression suite: 53 passed. Live Groq returned an ERP instruction with valid
+structured sources but no inline markers, reproducing the original defect.
+The local API key is never included in the archive.
+
+2026-11-24 embeddings practice: 57 tests passed, pip check passed.
+Real E5 local search and 8-query comparison completed: matrix (22, 384).
+Answerable-only Recall@3: TF-IDF 0.833, semantic 0.667.
+No rejection threshold calibrated; baseline remains TF-IDF.
+Semantic model weights and .venv are excluded from ZIP.
+
+2026-11-26 SQL lesson: PostgreSQL 16.16 + pgvector 0.8.7 in Docker.
+Table chunking_vector_demo: 3 artificial vectors, dimension 3.
+Exact cosine top-2 returned 1.000000 and 0.993884; independently checked with math.
+Image digest: sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f
+Container erp-rag-pgvector remains running on 127.0.0.1:5433.
+Real ERP embedding ingestion and CLI database integration are a separate exercise.
+
+2026-11-26 ERP pgvector integration: 60 tests passed; pip check passed.
+22 real E5 embeddings (384 dimensions) loaded from synthetic ERP documents.
+Repeated ingest inserted 0 rows. SQL and in-memory top-3 matched on all 8 queries, scores tolerance 1e-5.
+Snapshot update, removal from active corpus, rollback and restoration verified.
+CLI supports --retriever pgvector; no ANN index or calibrated semantic threshold.
+Groq was not called in this integration verification.
+
+2026-11-27 Hybrid RRF: 66 unit tests passed.
+TF-IDF and pgvector share the same DB snapshot; RRF uses k=60 and candidate_k=10.
+10-query ranking comparison (7 answerable, 3 unanswerable), no calibrated threshold or Groq generation.
+Recall@3: TF-IDF 0.857, pgvector 0.714, hybrid 0.857.
+MRR@3: TF-IDF 0.786, pgvector 0.714, hybrid 0.762.
+Default remains TF-IDF. Hybrid is available via --retriever hybrid.
+
+2026-11-27 FastAPI: 89 tests passed, pip check passed.
+Server bound to 127.0.0.1:8000. Real HTTP health/docs/OpenAPI, TF-IDF/pgvector offline, invalid 422 and no-context refusal verified.
+One real HTTP /ask -> Groq returned 23:00 answer with training.txt citation.
+LLM timeout/rate-limit/error HTTP mappings verified using mocks, without provider calls.
+
+2026-11-27 Chat UI: 90 tests passed; node --check passed.
+GET / serves buildless HTML/CSS/JS using the existing /ask endpoint.
+Browser QA verified retrieval, sources, no-context refusal, input validation, live Groq citation, network error handling, and text-only HTML-like input.
+Mobile 390x844: no horizontal overflow; pgvector retrieval and source expansion verified.
+Desktop 1280x720 verified; browser viewport restored and local page retained.
+Local service remains running at 127.0.0.1:8000. No deployment or GitHub publication.
+
+2026-11-27 Docker Compose: runtime and test images built successfully.
+Docker 29.6.1 / Compose 5.3.0; Linux aarch64 / Python 3.11.18, CPU torch 2.6.0+cpu.
+90 tests passed in a network-disabled container, plus 90 tests on the existing Mac environment.
+Fresh Compose DB: 22 E5 vectors x 384; weights explicitly migrated from the existing host cache.
+Repeated ingest inserted 0 rows. Eight SQL/in-memory top-3 comparisons and snapshot rollback checks passed.
+HTTP chat/assets/docs/health, all four retrievers, 422 and no-context refusal passed.
+One real Groq request returned the 23:00 answer with training.txt source.
+After compose down/up, the same snapshot, 22 rows and model cache survived; all four retrievers passed again without ingestion.
+Non-root runtime uid 10001; image contains no .env or default GROQ_API_KEY.
+Initial NumPy download timed out; pip 25.3, longer timeout and resume retries fixed the subsequent build.
+Docker chat remains running at 127.0.0.1:8001; existing native app on 8000 and legacy DB on 5433 retained.
+Fresh E5 download inside Docker and amd64 were not re-tested; direct dependencies pinned, transitive dependencies not fully locked.
+
+2026-11-29 Portfolio preparation: README rewritten; CLI guide preserved; screenshots and source experiment reports included.
+90 tests passed in 1.99s with requirements-dev only, without torch/sentence-transformers/psycopg; pip check passed.
+GitHub Actions workflow YAML validated locally; remote CI has not run and repository has not been published.
+All local Markdown targets valid, metric table matches saved JSON. Credential-pattern scan of 67 publication candidates returned no matches; this is a scoped pattern check, not a complete security audit.
+
+Reranking experiment: real multilingual MiniLM and E5, cached weights, HF_HUB_OFFLINE=1.
+10 diagnostic queries, 7 answerable; both candidate Recall@10 scores equal 1.0.
+TF-IDF Recall@3 0.857 -> 1.000, MRR@3 0.786 -> 0.929, median 0.86 -> 62.73 ms.
+E5 Recall@3 0.714 -> 1.000, MRR@3 0.714 -> 0.929, median 8.56 -> 65.82 ms.
+Report: docs/results/rerank-comparison.json. Groq not called.

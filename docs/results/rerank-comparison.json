@@ -1,0 +1,2514 @@
+{
+  "reranker": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "reranker_revision": "1427fd652930e4ba29e8149678df786c240d8825",
+  "dense_model": "intfloat/multilingual-e5-small",
+  "dense_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "candidate_k": 10,
+  "top_k": 3,
+  "repeats": 3,
+  "chunks": 22,
+  "answerable": 7,
+  "questions": 10,
+  "corpus_sha256": "67f6d4c67a68a250a9fc6097287da8effba5e9f444e7673b4bc4822e217e936a",
+  "environment": {
+    "device": "cpu",
+    "system": "Darwin",
+    "arch": "arm64",
+    "python": "3.9.6",
+    "packages": {
+      "torch": "2.6.0",
+      "sentence-transformers": "3.4.1",
+      "transformers": "4.49.0",
+      "scikit-learn": "1.6.1"
+    }
+  },
+  "groq_called": false,
+  "candidate_recall_at_10": {
+    "tfidf": 1.0,
+    "e5": 1.0
+  },
+  "summary": {
+    "tfidf_baseline": {
+      "recall_at_3": 0.8571428571428571,
+      "mrr_at_3": 0.7857142857142857,
+      "median_query_ms": 0.8552709999998243
+    },
+    "tfidf_reranked": {
+      "recall_at_3": 1.0,
+      "mrr_at_3": 0.9285714285714286,
+      "median_query_ms": 62.73410450000006
+    },
+    "e5_baseline": {
+      "recall_at_3": 0.7142857142857143,
+      "mrr_at_3": 0.7142857142857143,
+      "median_query_ms": 8.560228999999975
+    },
+    "e5_reranked": {
+      "recall_at_3": 1.0,
+      "mrr_at_3": 0.9285714285714286,
+      "median_query_ms": 65.81562500000038
+    }
+  },
+  "queries": [
+    {
+      "question": "Как провести инвентаризацию склада?",
+      "answerable": true,
+      "engines": {
+        "tfidf": {
+          "candidate_recall_at_10": 1.0,
+          "candidates": [
+            {
+              "source": "inventory.txt",
+              "line": 3,
+              "score": 0.4320014102548225,
+              "relevant": true
+            },
+            {
+              "source": "inventory.txt",
+              "line": 5,
+              "score": 0.1728217213664467,
+              "relevant": true
+            },
+            {
+              "source": "access.txt",
+              "line": 5,
+              "score": 0.0731482122999731,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 3,
+              "score": 0.05578663257158931,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 9,
+              "score": 0.051878686076138346,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 7,
+              "score": 0.04831063467286273,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 3,
+              "score": 0.03991419282082459,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 1,
+              "score": 0.02967848118587014,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 7,
+              "score": 0.026595146588682998,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 1,
+              "score": 0.01925417904946129,
+              "relevant": false
+            }
+          ],
+          "baseline": {
+            "metrics": {
+              "recall_at_1": 0.5,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 0.8436669999998259,
+            "hits": [
+              {
+                "source": "inventory.txt",
+                "line": 3,
+                "score": 0.4320014102548225,
+                "relevant": true
+              },
+              {
+                "source": "inventory.txt",
+                "line": 5,
+                "score": 0.1728217213664467,
+                "relevant": true
+              },
+              {
+                "source": "access.txt",
+                "line": 5,
+                "score": 0.0731482122999731,
+                "relevant": false
+              }
+            ]
+          },
+          "reranked": {
+            "metrics": {
+              "recall_at_1": 0.5,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 58.93266699999966,
+            "hits": [
+              {
+                "source": "inventory.txt",
+                "line": 3,
+                "score": 10.705482482910156,
+                "relevant": true
+              },
+              {
+                "source": "inventory.txt",
+                "line": 5,
+                "score": 3.2608325481414795,
+                "relevant": true
+              },
+              {
+                "source": "inventory.txt",
+                "line": 7,
+                "score": -3.009148597717285,
+                "relevant": false
+              }
+            ]
+          }
+        },
+        "e5": {
+          "candidate_recall_at_10": 1.0,
+          "candidates": [
+            {
+              "source": "inventory.txt",
+              "line": 3,
+              "score": 0.933293879032135,
+              "relevant": true
+            },
+            {
+              "source": "inventory.txt",
+              "line": 5,
+              "score": 0.8985085487365723,
+              "relevant": true
+            },
+            {
+              "source": "access.txt",
+              "line": 5,
+              "score": 0.8412829637527466,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 7,
+              "score": 0.8314327597618103,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 9,
+              "score": 0.818137526512146,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 3,
+              "score": 0.8156595230102539,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 7,
+              "score": 0.8150466680526733,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 1,
+              "score": 0.8105458617210388,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 1,
+              "score": 0.7950922846794128,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 7,
+              "score": 0.7944918870925903,
+              "relevant": false
+            }
+          ],
+          "baseline": {
+            "metrics": {
+              "recall_at_1": 0.5,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 8.683915999999847,
+            "hits": [
+              {
+                "source": "inventory.txt",
+                "line": 3,
+                "score": 0.933293879032135,
+                "relevant": true
+              },
+              {
+                "source": "inventory.txt",
+                "line": 5,
+                "score": 0.8985085487365723,
+                "relevant": true
+              },
+              {
+                "source": "access.txt",
+                "line": 5,
+                "score": 0.8412829637527466,
+                "relevant": false
+              }
+            ]
+          },
+          "reranked": {
+            "metrics": {
+              "recall_at_1": 0.5,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 65.1639589999995,
+            "hits": [
+              {
+                "source": "inventory.txt",
+                "line": 3,
+                "score": 10.70548152923584,
+                "relevant": true
+              },
+              {
+                "source": "inventory.txt",
+                "line": 5,
+                "score": 3.2608301639556885,
+                "relevant": true
+              },
+              {
+                "source": "inventory.txt",
+                "line": 7,
+                "score": -3.0091493129730225,
+                "relevant": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "Что делать, если после пересчёта товара оказалось меньше?",
+      "answerable": true,
+      "engines": {
+        "tfidf": {
+          "candidate_recall_at_10": 1.0,
+          "candidates": [
+            {
+              "source": "inventory.txt",
+              "line": 3,
+              "score": 0.11861901660224444,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 3,
+              "score": 0.10138152863428801,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 7,
+              "score": 0.0978981610304186,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 9,
+              "score": 0.09204587923813504,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 7,
+              "score": 0.08447946666055928,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 7,
+              "score": 0.06592012363824032,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 3,
+              "score": 0.06486986118927053,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 7,
+              "score": 0.05684077089832004,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 5,
+              "score": 0.05123314902329368,
+              "relevant": true
+            },
+            {
+              "source": "sales.txt",
+              "line": 5,
+              "score": 0.03890902480703353,
+              "relevant": false
+            }
+          ],
+          "baseline": {
+            "metrics": {
+              "recall_at_1": 0.0,
+              "recall_at_3": 0.0,
+              "hit_at_3": 0,
+              "reciprocal_rank_at_3": 0
+            },
+            "median_ms": 0.8317089999998473,
+            "hits": [
+              {
+                "source": "inventory.txt",
+                "line": 3,
+                "score": 0.11861901660224444,
+                "relevant": false
+              },
+              {
+                "source": "purchasing.txt",
+                "line": 3,
+                "score": 0.10138152863428801,
+                "relevant": false
+              },
+              {
+                "source": "purchasing.txt",
+                "line": 7,
+                "score": 0.0978981610304186,
+                "relevant": false
+              }
+            ]
+          },
+          "reranked": {
+            "metrics": {
+              "recall_at_1": 0.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 0.5
+            },
+            "median_ms": 62.43916699999996,
+            "hits": [
+              {
+                "source": "inventory.txt",
+                "line": 3,
+                "score": -1.9900740385055542,
+                "relevant": false
+              },
+              {
+                "source": "inventory.txt",
+                "line": 5,
+                "score": -2.7370517253875732,
+                "relevant": true
+              },
+              {
+                "source": "inventory.txt",
+                "line": 9,
+                "score": -2.803098201751709,
+                "relevant": false
+              }
+            ]
+          }
+        },
+        "e5": {
+          "candidate_recall_at_10": 1.0,
+          "candidates": [
+            {
+              "source": "inventory.txt",
+              "line": 9,
+              "score": 0.8590278625488281,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 7,
+              "score": 0.8400309681892395,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 7,
+              "score": 0.8354995250701904,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 7,
+              "score": 0.8325021266937256,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 5,
+              "score": 0.8309109210968018,
+              "relevant": true
+            },
+            {
+              "source": "inventory.txt",
+              "line": 3,
+              "score": 0.8188803195953369,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 3,
+              "score": 0.8160203099250793,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 7,
+              "score": 0.8140302300453186,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 3,
+              "score": 0.8099806308746338,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 5,
+              "score": 0.8065093755722046,
+              "relevant": false
+            }
+          ],
+          "baseline": {
+            "metrics": {
+              "recall_at_1": 0.0,
+              "recall_at_3": 0.0,
+              "hit_at_3": 0,
+              "reciprocal_rank_at_3": 0
+            },
+            "median_ms": 9.038417000000187,
+            "hits": [
+              {
+                "source": "inventory.txt",
+                "line": 9,
+                "score": 0.8590278625488281,
+                "relevant": false
+              },
+              {
+                "source": "purchasing.txt",
+                "line": 7,
+                "score": 0.8400309681892395,
+                "relevant": false
+              },
+              {
+                "source": "sales.txt",
+                "line": 7,
+                "score": 0.8354995250701904,
+                "relevant": false
+              }
+            ]
+          },
+          "reranked": {
+            "metrics": {
+              "recall_at_1": 0.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 0.5
+            },
+            "median_ms": 72.31220900000056,
+            "hits": [
+              {
+                "source": "inventory.txt",
+                "line": 3,
+                "score": -1.9900743961334229,
+                "relevant": false
+              },
+              {
+                "source": "inventory.txt",
+                "line": 5,
+                "score": -2.737053394317627,
+                "relevant": true
+              },
+              {
+                "source": "inventory.txt",
+                "line": 9,
+                "score": -2.803098201751709,
+                "relevant": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "Кто согласовывает скидку свыше 5 процентов?",
+      "answerable": true,
+      "engines": {
+        "tfidf": {
+          "candidate_recall_at_10": 1.0,
+          "candidates": [
+            {
+              "source": "sales.txt",
+              "line": 5,
+              "score": 0.3827390813553484,
+              "relevant": true
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 5,
+              "score": 0.19638855319898604,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 5,
+              "score": 0.09364684080147952,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 5,
+              "score": 0.0506380628981627,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 7,
+              "score": 0.035946485984729395,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 3,
+              "score": 0.027911022540210474,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 3,
+              "score": 0.0247045238007432,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 3,
+              "score": 0.024454215263943188,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 3,
+              "score": 0.022696109394237822,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 5,
+              "score": 0.02053469226166233,
+              "relevant": false
+            }
+          ],
+          "baseline": {
+            "metrics": {
+              "recall_at_1": 1.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 0.8502500000000524,
+            "hits": [
+              {
+                "source": "sales.txt",
+                "line": 5,
+                "score": 0.3827390813553484,
+                "relevant": true
+              },
+              {
+                "source": "purchasing.txt",
+                "line": 5,
+                "score": 0.19638855319898604,
+                "relevant": false
+              },
+              {
+                "source": "access.txt",
+                "line": 5,
+                "score": 0.09364684080147952,
+                "relevant": false
+              }
+            ]
+          },
+          "reranked": {
+            "metrics": {
+              "recall_at_1": 1.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 63.029042000000146,
+            "hits": [
+              {
+                "source": "sales.txt",
+                "line": 5,
+                "score": 9.331074714660645,
+                "relevant": true
+              },
+              {
+                "source": "purchasing.txt",
+                "line": 5,
+                "score": -4.399989128112793,
+                "relevant": false
+              },
+              {
+                "source": "finance.txt",
+                "line": 7,
+                "score": -5.179152965545654,
+                "relevant": false
+              }
+            ]
+          }
+        },
+        "e5": {
+          "candidate_recall_at_10": 1.0,
+          "candidates": [
+            {
+              "source": "sales.txt",
+              "line": 5,
+              "score": 0.8845645189285278,
+              "relevant": true
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 5,
+              "score": 0.8161437511444092,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 7,
+              "score": 0.781282901763916,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 1,
+              "score": 0.7765345573425293,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 1,
+              "score": 0.7758508324623108,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 1,
+              "score": 0.7754439115524292,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 1,
+              "score": 0.7724529504776001,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 3,
+              "score": 0.7651523351669312,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 1,
+              "score": 0.7629297375679016,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 5,
+              "score": 0.7626827955245972,
+              "relevant": false
+            }
+          ],
+          "baseline": {
+            "metrics": {
+              "recall_at_1": 1.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 8.54424999999992,
+            "hits": [
+              {
+                "source": "sales.txt",
+                "line": 5,
+                "score": 0.8845645189285278,
+                "relevant": true
+              },
+              {
+                "source": "purchasing.txt",
+                "line": 5,
+                "score": 0.8161437511444092,
+                "relevant": false
+              },
+              {
+                "source": "finance.txt",
+                "line": 7,
+                "score": 0.781282901763916,
+                "relevant": false
+              }
+            ]
+          },
+          "reranked": {
+            "metrics": {
+              "recall_at_1": 1.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 65.66904200000056,
+            "hits": [
+              {
+                "source": "sales.txt",
+                "line": 5,
+                "score": 9.331074714660645,
+                "relevant": true
+              },
+              {
+                "source": "purchasing.txt",
+                "line": 5,
+                "score": -4.399986743927002,
+                "relevant": false
+              },
+              {
+                "source": "finance.txt",
+                "line": 7,
+                "score": -5.179152965545654,
+                "relevant": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "Когда создаётся резервная копия?",
+      "answerable": true,
+      "engines": {
+        "tfidf": {
+          "candidate_recall_at_10": 1.0,
+          "candidates": [
+            {
+              "source": "training.txt",
+              "line": 1,
+              "score": 0.45974485274805676,
+              "relevant": true
+            },
+            {
+              "source": "inventory.txt",
+              "line": 9,
+              "score": 0.09610058597518778,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 7,
+              "score": 0.08745817363483303,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 3,
+              "score": 0.05154924852749957,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 3,
+              "score": 0.031120299333987574,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 3,
+              "score": 0.027042002724138644,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 3,
+              "score": 0.0245874450207914,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 7,
+              "score": 0.02160000750473184,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 7,
+              "score": 0.016538053698074474,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 5,
+              "score": 0.013142237015958111,
+              "relevant": false
+            }
+          ],
+          "baseline": {
+            "metrics": {
+              "recall_at_1": 1.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 0.8136670000000734,
+            "hits": [
+              {
+                "source": "training.txt",
+                "line": 1,
+                "score": 0.45974485274805676,
+                "relevant": true
+              },
+              {
+                "source": "inventory.txt",
+                "line": 9,
+                "score": 0.09610058597518778,
+                "relevant": false
+              },
+              {
+                "source": "finance.txt",
+                "line": 7,
+                "score": 0.08745817363483303,
+                "relevant": false
+              }
+            ]
+          },
+          "reranked": {
+            "metrics": {
+              "recall_at_1": 1.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 59.68866700000053,
+            "hits": [
+              {
+                "source": "training.txt",
+                "line": 1,
+                "score": 5.701674938201904,
+                "relevant": true
+              },
+              {
+                "source": "sales.txt",
+                "line": 7,
+                "score": -5.206326961517334,
+                "relevant": false
+              },
+              {
+                "source": "finance.txt",
+                "line": 5,
+                "score": -5.3000807762146,
+                "relevant": false
+              }
+            ]
+          }
+        },
+        "e5": {
+          "candidate_recall_at_10": 1.0,
+          "candidates": [
+            {
+              "source": "training.txt",
+              "line": 1,
+              "score": 0.8835400938987732,
+              "relevant": true
+            },
+            {
+              "source": "inventory.txt",
+              "line": 9,
+              "score": 0.7945603132247925,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 7,
+              "score": 0.791455864906311,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 5,
+              "score": 0.7840378284454346,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 1,
+              "score": 0.7693604230880737,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 3,
+              "score": 0.765353798866272,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 1,
+              "score": 0.7619209289550781,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 1,
+              "score": 0.7613385319709778,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 1,
+              "score": 0.760695219039917,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 1,
+              "score": 0.7593686580657959,
+              "relevant": false
+            }
+          ],
+          "baseline": {
+            "metrics": {
+              "recall_at_1": 1.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 7.71799999999967,
+            "hits": [
+              {
+                "source": "training.txt",
+                "line": 1,
+                "score": 0.8835400938987732,
+                "relevant": true
+              },
+              {
+                "source": "inventory.txt",
+                "line": 9,
+                "score": 0.7945603132247925,
+                "relevant": false
+              },
+              {
+                "source": "inventory.txt",
+                "line": 7,
+                "score": 0.791455864906311,
+                "relevant": false
+              }
+            ]
+          },
+          "reranked": {
+            "metrics": {
+              "recall_at_1": 1.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 61.315291999999744,
+            "hits": [
+              {
+                "source": "training.txt",
+                "line": 1,
+                "score": 5.701674938201904,
+                "relevant": true
+              },
+              {
+                "source": "finance.txt",
+                "line": 5,
+                "score": -5.300082683563232,
+                "relevant": false
+              },
+              {
+                "source": "inventory.txt",
+                "line": 7,
+                "score": -6.233768939971924,
+                "relevant": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "Кто отвечает за бэкапы?",
+      "answerable": true,
+      "engines": {
+        "tfidf": {
+          "candidate_recall_at_10": 1.0,
+          "candidates": [
+            {
+              "source": "access.txt",
+              "line": 5,
+              "score": 0.05898672523579641,
+              "relevant": false
+            },
+            {
+              "source": "training.txt",
+              "line": 1,
+              "score": 0.05368579409004112,
+              "relevant": true
+            },
+            {
+              "source": "access.txt",
+              "line": 3,
+              "score": 0.03977711326076692,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 7,
+              "score": 0.027221555395884424,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 9,
+              "score": 0.025499641524152707,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 5,
+              "score": 0.022825500414329014,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 3,
+              "score": 0.011044880306128794,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 3,
+              "score": 0.009408155075444449,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 7,
+              "score": 0.008495850175025821,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 5,
+              "score": 0.00847973076376078,
+              "relevant": false
+            }
+          ],
+          "baseline": {
+            "metrics": {
+              "recall_at_1": 0.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 0.5
+            },
+            "median_ms": 0.8342909999994319,
+            "hits": [
+              {
+                "source": "access.txt",
+                "line": 5,
+                "score": 0.05898672523579641,
+                "relevant": false
+              },
+              {
+                "source": "training.txt",
+                "line": 1,
+                "score": 0.05368579409004112,
+                "relevant": true
+              },
+              {
+                "source": "access.txt",
+                "line": 3,
+                "score": 0.03977711326076692,
+                "relevant": false
+              }
+            ]
+          },
+          "reranked": {
+            "metrics": {
+              "recall_at_1": 1.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 58.94395799999952,
+            "hits": [
+              {
+                "source": "training.txt",
+                "line": 1,
+                "score": -3.3495566844940186,
+                "relevant": true
+              },
+              {
+                "source": "purchasing.txt",
+                "line": 5,
+                "score": -3.357314348220825,
+                "relevant": false
+              },
+              {
+                "source": "finance.txt",
+                "line": 5,
+                "score": -3.842277765274048,
+                "relevant": false
+              }
+            ]
+          }
+        },
+        "e5": {
+          "candidate_recall_at_10": 1.0,
+          "candidates": [
+            {
+              "source": "access.txt",
+              "line": 3,
+              "score": 0.7956056594848633,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 5,
+              "score": 0.7946111559867859,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 1,
+              "score": 0.7875567674636841,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 1,
+              "score": 0.7871650457382202,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 7,
+              "score": 0.7843894362449646,
+              "relevant": false
+            },
+            {
+              "source": "training.txt",
+              "line": 1,
+              "score": 0.7831458449363708,
+              "relevant": true
+            },
+            {
+              "source": "finance.txt",
+              "line": 5,
+              "score": 0.7819375991821289,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 7,
+              "score": 0.7812854647636414,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 1,
+              "score": 0.780465841293335,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 1,
+              "score": 0.7780455946922302,
+              "relevant": false
+            }
+          ],
+          "baseline": {
+            "metrics": {
+              "recall_at_1": 0.0,
+              "recall_at_3": 0.0,
+              "hit_at_3": 0,
+              "reciprocal_rank_at_3": 0
+            },
+            "median_ms": 8.57620800000003,
+            "hits": [
+              {
+                "source": "access.txt",
+                "line": 3,
+                "score": 0.7956056594848633,
+                "relevant": false
+              },
+              {
+                "source": "access.txt",
+                "line": 5,
+                "score": 0.7946111559867859,
+                "relevant": false
+              },
+              {
+                "source": "access.txt",
+                "line": 1,
+                "score": 0.7875567674636841,
+                "relevant": false
+              }
+            ]
+          },
+          "reranked": {
+            "metrics": {
+              "recall_at_1": 1.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 60.62208400000024,
+            "hits": [
+              {
+                "source": "training.txt",
+                "line": 1,
+                "score": -3.3495566844940186,
+                "relevant": true
+              },
+              {
+                "source": "finance.txt",
+                "line": 5,
+                "score": -3.842277765274048,
+                "relevant": false
+              },
+              {
+                "source": "access.txt",
+                "line": 7,
+                "score": -4.7443108558654785,
+                "relevant": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "Можно изменить документ за прошлый закрытый месяц?",
+      "answerable": true,
+      "engines": {
+        "tfidf": {
+          "candidate_recall_at_10": 1.0,
+          "candidates": [
+            {
+              "source": "finance.txt",
+              "line": 5,
+              "score": 0.23060124627771392,
+              "relevant": true
+            },
+            {
+              "source": "finance.txt",
+              "line": 3,
+              "score": 0.1538168664864183,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 3,
+              "score": 0.09914761112024381,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 3,
+              "score": 0.08110148052445815,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 7,
+              "score": 0.06568402515816081,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 5,
+              "score": 0.05105337059187211,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 5,
+              "score": 0.04856654884497008,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 7,
+              "score": 0.0409541351968245,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 7,
+              "score": 0.027183659019901316,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 3,
+              "score": 0.024702787453264638,
+              "relevant": false
+            }
+          ],
+          "baseline": {
+            "metrics": {
+              "recall_at_1": 1.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 0.8602919999995962,
+            "hits": [
+              {
+                "source": "finance.txt",
+                "line": 5,
+                "score": 0.23060124627771392,
+                "relevant": true
+              },
+              {
+                "source": "finance.txt",
+                "line": 3,
+                "score": 0.1538168664864183,
+                "relevant": false
+              },
+              {
+                "source": "inventory.txt",
+                "line": 3,
+                "score": 0.09914761112024381,
+                "relevant": false
+              }
+            ]
+          },
+          "reranked": {
+            "metrics": {
+              "recall_at_1": 1.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 63.15516699999968,
+            "hits": [
+              {
+                "source": "finance.txt",
+                "line": 5,
+                "score": 2.787590742111206,
+                "relevant": true
+              },
+              {
+                "source": "finance.txt",
+                "line": 3,
+                "score": -2.171976327896118,
+                "relevant": false
+              },
+              {
+                "source": "inventory.txt",
+                "line": 5,
+                "score": -5.893954753875732,
+                "relevant": false
+              }
+            ]
+          }
+        },
+        "e5": {
+          "candidate_recall_at_10": 1.0,
+          "candidates": [
+            {
+              "source": "finance.txt",
+              "line": 5,
+              "score": 0.8841582536697388,
+              "relevant": true
+            },
+            {
+              "source": "finance.txt",
+              "line": 3,
+              "score": 0.8494164943695068,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 7,
+              "score": 0.8175989985466003,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 7,
+              "score": 0.8153492212295532,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 9,
+              "score": 0.811092734336853,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 5,
+              "score": 0.8062208890914917,
+              "relevant": false
+            },
+            {
+              "source": "training.txt",
+              "line": 1,
+              "score": 0.798757016658783,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 5,
+              "score": 0.7981578707695007,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 3,
+              "score": 0.7945996522903442,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 7,
+              "score": 0.7942036390304565,
+              "relevant": false
+            }
+          ],
+          "baseline": {
+            "metrics": {
+              "recall_at_1": 1.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 7.9889580000003235,
+            "hits": [
+              {
+                "source": "finance.txt",
+                "line": 5,
+                "score": 0.8841582536697388,
+                "relevant": true
+              },
+              {
+                "source": "finance.txt",
+                "line": 3,
+                "score": 0.8494164943695068,
+                "relevant": false
+              },
+              {
+                "source": "access.txt",
+                "line": 7,
+                "score": 0.8175989985466003,
+                "relevant": false
+              }
+            ]
+          },
+          "reranked": {
+            "metrics": {
+              "recall_at_1": 1.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 74.15837500000055,
+            "hits": [
+              {
+                "source": "finance.txt",
+                "line": 5,
+                "score": 2.787590742111206,
+                "relevant": true
+              },
+              {
+                "source": "finance.txt",
+                "line": 3,
+                "score": -2.171976327896118,
+                "relevant": false
+              },
+              {
+                "source": "inventory.txt",
+                "line": 5,
+                "score": -5.893954753875732,
+                "relevant": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "В каком облачном регионе хранятся резервные копии?",
+      "answerable": false,
+      "engines": {
+        "tfidf": {
+          "candidate_recall_at_10": null,
+          "candidates": [
+            {
+              "source": "training.txt",
+              "line": 1,
+              "score": 0.36949359149670685,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 9,
+              "score": 0.08500542409860642,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 3,
+              "score": 0.028828396192232656,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 7,
+              "score": 0.02712941656877194,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 7,
+              "score": 0.024509400132583903,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 7,
+              "score": 0.020310806796771594,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 3,
+              "score": 0.019233217781003783,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 7,
+              "score": 0.019049276977410108,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 3,
+              "score": 0.01642792278061024,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 5,
+              "score": 0.014621099321556493,
+              "relevant": false
+            }
+          ],
+          "baseline": {
+            "metrics": null,
+            "median_ms": 0.8667089999994104,
+            "hits": [
+              {
+                "source": "training.txt",
+                "line": 1,
+                "score": 0.36949359149670685,
+                "relevant": false
+              },
+              {
+                "source": "inventory.txt",
+                "line": 9,
+                "score": 0.08500542409860642,
+                "relevant": false
+              },
+              {
+                "source": "sales.txt",
+                "line": 3,
+                "score": 0.028828396192232656,
+                "relevant": false
+              }
+            ]
+          },
+          "reranked": {
+            "metrics": null,
+            "median_ms": 66.39708300000002,
+            "hits": [
+              {
+                "source": "training.txt",
+                "line": 1,
+                "score": -4.462522029876709,
+                "relevant": false
+              },
+              {
+                "source": "inventory.txt",
+                "line": 7,
+                "score": -7.9428019523620605,
+                "relevant": false
+              },
+              {
+                "source": "purchasing.txt",
+                "line": 5,
+                "score": -8.176192283630371,
+                "relevant": false
+              }
+            ]
+          }
+        },
+        "e5": {
+          "candidate_recall_at_10": null,
+          "candidates": [
+            {
+              "source": "training.txt",
+              "line": 1,
+              "score": 0.8492028713226318,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 7,
+              "score": 0.7932788133621216,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 9,
+              "score": 0.7853248119354248,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 1,
+              "score": 0.7840375304222107,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 1,
+              "score": 0.7815608978271484,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 1,
+              "score": 0.7792197465896606,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 1,
+              "score": 0.7720798850059509,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 1,
+              "score": 0.7667274475097656,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 5,
+              "score": 0.7605151534080505,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 5,
+              "score": 0.747935950756073,
+              "relevant": false
+            }
+          ],
+          "baseline": {
+            "metrics": null,
+            "median_ms": 7.875249999999667,
+            "hits": [
+              {
+                "source": "training.txt",
+                "line": 1,
+                "score": 0.8492028713226318,
+                "relevant": false
+              },
+              {
+                "source": "inventory.txt",
+                "line": 7,
+                "score": 0.7932788133621216,
+                "relevant": false
+              },
+              {
+                "source": "inventory.txt",
+                "line": 9,
+                "score": 0.7853248119354248,
+                "relevant": false
+              }
+            ]
+          },
+          "reranked": {
+            "metrics": null,
+            "median_ms": 68.1523749999995,
+            "hits": [
+              {
+                "source": "training.txt",
+                "line": 1,
+                "score": -4.462522029876709,
+                "relevant": false
+              },
+              {
+                "source": "inventory.txt",
+                "line": 1,
+                "score": -4.590426921844482,
+                "relevant": false
+              },
+              {
+                "source": "sales.txt",
+                "line": 1,
+                "score": -6.325953006744385,
+                "relevant": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "Какова температура на Марсе?",
+      "answerable": false,
+      "engines": {
+        "tfidf": {
+          "candidate_recall_at_10": null,
+          "candidates": [
+            {
+              "source": "purchasing.txt",
+              "line": 3,
+              "score": 0.02682333014843215,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 1,
+              "score": 0.02525993788592881,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 7,
+              "score": 0.02184034690060593,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 5,
+              "score": 0.021770416605309865,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 7,
+              "score": 0.021254935313573472,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 5,
+              "score": 0.02040500545971753,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 3,
+              "score": 0.02039608781102819,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 9,
+              "score": 0.017565783039174547,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 7,
+              "score": 0.01666593143670588,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 3,
+              "score": 0.016497021163087443,
+              "relevant": false
+            }
+          ],
+          "baseline": {
+            "metrics": null,
+            "median_ms": 0.8992500000006842,
+            "hits": [
+              {
+                "source": "purchasing.txt",
+                "line": 3,
+                "score": 0.02682333014843215,
+                "relevant": false
+              },
+              {
+                "source": "access.txt",
+                "line": 1,
+                "score": 0.02525993788592881,
+                "relevant": false
+              },
+              {
+                "source": "purchasing.txt",
+                "line": 7,
+                "score": 0.02184034690060593,
+                "relevant": false
+              }
+            ]
+          },
+          "reranked": {
+            "metrics": null,
+            "median_ms": 59.61779200000006,
+            "hits": [
+              {
+                "source": "sales.txt",
+                "line": 5,
+                "score": -6.648797988891602,
+                "relevant": false
+              },
+              {
+                "source": "access.txt",
+                "line": 1,
+                "score": -6.78944206237793,
+                "relevant": false
+              },
+              {
+                "source": "finance.txt",
+                "line": 7,
+                "score": -8.200639724731445,
+                "relevant": false
+              }
+            ]
+          }
+        },
+        "e5": {
+          "candidate_recall_at_10": null,
+          "candidates": [
+            {
+              "source": "sales.txt",
+              "line": 5,
+              "score": 0.7083207368850708,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 1,
+              "score": 0.7070791721343994,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 1,
+              "score": 0.7035200595855713,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 1,
+              "score": 0.7030287384986877,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 1,
+              "score": 0.6989104747772217,
+              "relevant": false
+            },
+            {
+              "source": "training.txt",
+              "line": 1,
+              "score": 0.6983071565628052,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 9,
+              "score": 0.6976233720779419,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 1,
+              "score": 0.6932734251022339,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 5,
+              "score": 0.6913858652114868,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 7,
+              "score": 0.6906732320785522,
+              "relevant": false
+            }
+          ],
+          "baseline": {
+            "metrics": null,
+            "median_ms": 8.135541999999774,
+            "hits": [
+              {
+                "source": "sales.txt",
+                "line": 5,
+                "score": 0.7083207368850708,
+                "relevant": false
+              },
+              {
+                "source": "sales.txt",
+                "line": 1,
+                "score": 0.7070791721343994,
+                "relevant": false
+              },
+              {
+                "source": "access.txt",
+                "line": 1,
+                "score": 0.7035200595855713,
+                "relevant": false
+              }
+            ]
+          },
+          "reranked": {
+            "metrics": null,
+            "median_ms": 59.27404200000019,
+            "hits": [
+              {
+                "source": "inventory.txt",
+                "line": 1,
+                "score": -6.131026744842529,
+                "relevant": false
+              },
+              {
+                "source": "sales.txt",
+                "line": 5,
+                "score": -6.648797988891602,
+                "relevant": false
+              },
+              {
+                "source": "access.txt",
+                "line": 1,
+                "score": -6.78944206237793,
+                "relevant": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "Сколько дней хранятся резервные копии?",
+      "answerable": true,
+      "engines": {
+        "tfidf": {
+          "candidate_recall_at_10": 1.0,
+          "candidates": [
+            {
+              "source": "training.txt",
+              "line": 1,
+              "score": 0.42645514290677644,
+              "relevant": true
+            },
+            {
+              "source": "inventory.txt",
+              "line": 9,
+              "score": 0.07398456668795755,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 5,
+              "score": 0.03372397362179574,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 7,
+              "score": 0.026415934221526206,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 3,
+              "score": 0.026319638685441033,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 7,
+              "score": 0.025144673447031654,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 5,
+              "score": 0.02398851605920807,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 3,
+              "score": 0.022889379551903146,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 3,
+              "score": 0.015332745012504144,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 1,
+              "score": 0.011750552155693731,
+              "relevant": false
+            }
+          ],
+          "baseline": {
+            "metrics": {
+              "recall_at_1": 1.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 0.9450000000006398,
+            "hits": [
+              {
+                "source": "training.txt",
+                "line": 1,
+                "score": 0.42645514290677644,
+                "relevant": true
+              },
+              {
+                "source": "inventory.txt",
+                "line": 9,
+                "score": 0.07398456668795755,
+                "relevant": false
+              },
+              {
+                "source": "purchasing.txt",
+                "line": 5,
+                "score": 0.03372397362179574,
+                "relevant": false
+              }
+            ]
+          },
+          "reranked": {
+            "metrics": {
+              "recall_at_1": 1.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 63.30116700000055,
+            "hits": [
+              {
+                "source": "training.txt",
+                "line": 1,
+                "score": 5.860753536224365,
+                "relevant": true
+              },
+              {
+                "source": "finance.txt",
+                "line": 5,
+                "score": -5.739597797393799,
+                "relevant": false
+              },
+              {
+                "source": "purchasing.txt",
+                "line": 5,
+                "score": -6.479678630828857,
+                "relevant": false
+              }
+            ]
+          }
+        },
+        "e5": {
+          "candidate_recall_at_10": 1.0,
+          "candidates": [
+            {
+              "source": "training.txt",
+              "line": 1,
+              "score": 0.9042654037475586,
+              "relevant": true
+            },
+            {
+              "source": "inventory.txt",
+              "line": 7,
+              "score": 0.8031976222991943,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 9,
+              "score": 0.7995644807815552,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 5,
+              "score": 0.7856038212776184,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 1,
+              "score": 0.775104820728302,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 1,
+              "score": 0.7714018225669861,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 1,
+              "score": 0.7675532698631287,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 1,
+              "score": 0.7675348520278931,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 5,
+              "score": 0.7652637958526611,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 3,
+              "score": 0.765002965927124,
+              "relevant": false
+            }
+          ],
+          "baseline": {
+            "metrics": {
+              "recall_at_1": 1.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 8.620958999999928,
+            "hits": [
+              {
+                "source": "training.txt",
+                "line": 1,
+                "score": 0.9042654037475586,
+                "relevant": true
+              },
+              {
+                "source": "inventory.txt",
+                "line": 7,
+                "score": 0.8031976222991943,
+                "relevant": false
+              },
+              {
+                "source": "inventory.txt",
+                "line": 9,
+                "score": 0.7995644807815552,
+                "relevant": false
+              }
+            ]
+          },
+          "reranked": {
+            "metrics": {
+              "recall_at_1": 1.0,
+              "recall_at_3": 1.0,
+              "hit_at_3": 1,
+              "reciprocal_rank_at_3": 1.0
+            },
+            "median_ms": 67.09566600000016,
+            "hits": [
+              {
+                "source": "training.txt",
+                "line": 1,
+                "score": 5.860753536224365,
+                "relevant": true
+              },
+              {
+                "source": "finance.txt",
+                "line": 5,
+                "score": -5.739597797393799,
+                "relevant": false
+              },
+              {
+                "source": "inventory.txt",
+                "line": 3,
+                "score": -7.320194721221924,
+                "relevant": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "question": "Каким алгоритмом шифруются резервные копии?",
+      "answerable": false,
+      "engines": {
+        "tfidf": {
+          "candidate_recall_at_10": null,
+          "candidates": [
+            {
+              "source": "training.txt",
+              "line": 1,
+              "score": 0.2748980718945767,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 9,
+              "score": 0.09087869659518347,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 3,
+              "score": 0.035955485654874574,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 7,
+              "score": 0.028040735063156488,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 7,
+              "score": 0.02768138657767025,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 1,
+              "score": 0.020896218159013588,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 3,
+              "score": 0.017886165267583673,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 3,
+              "score": 0.017378538280084805,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 5,
+              "score": 0.015769820458340654,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 7,
+              "score": 0.015475426626002084,
+              "relevant": false
+            }
+          ],
+          "baseline": {
+            "metrics": null,
+            "median_ms": 0.9325839999991814,
+            "hits": [
+              {
+                "source": "training.txt",
+                "line": 1,
+                "score": 0.2748980718945767,
+                "relevant": false
+              },
+              {
+                "source": "inventory.txt",
+                "line": 9,
+                "score": 0.09087869659518347,
+                "relevant": false
+              },
+              {
+                "source": "sales.txt",
+                "line": 3,
+                "score": 0.035955485654874574,
+                "relevant": false
+              }
+            ]
+          },
+          "reranked": {
+            "metrics": null,
+            "median_ms": 79.11429199999986,
+            "hits": [
+              {
+                "source": "training.txt",
+                "line": 1,
+                "score": -4.208880424499512,
+                "relevant": false
+              },
+              {
+                "source": "inventory.txt",
+                "line": 3,
+                "score": -5.538212299346924,
+                "relevant": false
+              },
+              {
+                "source": "inventory.txt",
+                "line": 7,
+                "score": -5.65775728225708,
+                "relevant": false
+              }
+            ]
+          }
+        },
+        "e5": {
+          "candidate_recall_at_10": null,
+          "candidates": [
+            {
+              "source": "training.txt",
+              "line": 1,
+              "score": 0.8360674381256104,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 9,
+              "score": 0.7978813648223877,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 7,
+              "score": 0.7939918041229248,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 1,
+              "score": 0.7793212532997131,
+              "relevant": false
+            },
+            {
+              "source": "inventory.txt",
+              "line": 1,
+              "score": 0.7745609283447266,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 1,
+              "score": 0.7738398313522339,
+              "relevant": false
+            },
+            {
+              "source": "finance.txt",
+              "line": 5,
+              "score": 0.7725257277488708,
+              "relevant": false
+            },
+            {
+              "source": "purchasing.txt",
+              "line": 1,
+              "score": 0.7714582085609436,
+              "relevant": false
+            },
+            {
+              "source": "sales.txt",
+              "line": 1,
+              "score": 0.7682467699050903,
+              "relevant": false
+            },
+            {
+              "source": "access.txt",
+              "line": 7,
+              "score": 0.7650562524795532,
+              "relevant": false
+            }
+          ],
+          "baseline": {
+            "metrics": null,
+            "median_ms": 8.731791000000655,
+            "hits": [
+              {
+                "source": "training.txt",
+                "line": 1,
+                "score": 0.8360674381256104,
+                "relevant": false
+              },
+              {
+                "source": "inventory.txt",
+                "line": 9,
+                "score": 0.7978813648223877,
+                "relevant": false
+              },
+              {
+                "source": "inventory.txt",
+                "line": 7,
+                "score": 0.7939918041229248,
+                "relevant": false
+              }
+            ]
+          },
+          "reranked": {
+            "metrics": null,
+            "median_ms": 65.96220800000019,
+            "hits": [
+              {
+                "source": "training.txt",
+                "line": 1,
+                "score": -4.208880424499512,
+                "relevant": false
+              },
+              {
+                "source": "inventory.txt",
+                "line": 1,
+                "score": -4.909204483032227,
+                "relevant": false
+              },
+              {
+                "source": "finance.txt",
+                "line": 5,
+                "score": -5.385341644287109,
+                "relevant": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

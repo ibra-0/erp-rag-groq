@@ -1,0 +1,12 @@
+# Run from the project root after installing dependencies.
+# No key or network needed for these commands:
+python -m erp_rag "Как провести инвентаризацию склада?" --offline
+python -m erp_rag "Как закрыть месяц?" --offline --top-k 1
+python -m erp_rag "Какова температура на Марсе?" --offline
+
+# Requires your own GROQ_API_KEY in .env and an available free quota:
+python -m erp_rag "Как провести инвентаризацию склада?"
+python -m erp_rag "Кто согласовывает скидку покупателю?"
+python -m erp_rag --list-models
+python -m erp_rag
+# Type /exit to leave interactive mode.
